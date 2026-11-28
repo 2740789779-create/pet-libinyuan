@@ -9,13 +9,51 @@ const SPARK_COLORS = ['#fff3cf', '#ffe6a8', '#ffffff', '#ffe1ec'];
 
 const ORDER = ['knit', 'long_pink', 'cream', 'knit_bun', 'halfup', 'checker', 'tiered', 'polka', 'jeans'];
 
-const PET_LINES = [
-  '唔…好舒服～', '再摸摸嘛…', '嘿嘿…', '蹭蹭～', '头发要乱啦～',
-  '好痒…但是喜欢', '今天也很努力哦', '你的手好暖…',
+/* ---- reactions: kaomoji + little drawn icons (no words) ---- */
+const KAOMOJI = [
+  "(◍•ᴗ•◍)",
+  "(๑•ᴗ•๑)",
+  "(´▽｀)",
+  "(・ω・)",
+  "(｡･ω･｡)",
+  "(＾▽＾)",
+  "(￣▽￣)",
+  "(*^▽^*)",
+  "(〃'▽'〃)",
+  "(>ω<)",
+  "(灬ºωº灬)",
+  "(*/ω＼*)",
+  "(=^･ω･^=)",
+  "(=｀ω´=)",
+  "(≧▽≦)",
+  "(˘ ³˘)♥",
+  "♡( ◡‿◡ )",
+  "(´,,•ω•,,)♡",
+  "(*ﾉωﾉ)",
+  "(◕ᴗ◕✿)",
+  "(´-ω-`)",
+  "U・ω・U"
 ];
-const MAX_LINES = ['最喜欢你啦…', '今天也谢谢你～', '要一直在一起哦'];
-const SWITCH_LINES = ['这件好看吗？', '换好啦～', '新衣服…有点害羞', '转一圈给你看？', '这样可爱吗？'];
-const BODY_LINES = ['嗯？', '在拍照哦～', '要牵手吗…', '诶嘿'];
+
+const CAT_SVG = `<svg viewBox="0 0 48 44" class="emote-svg wide">
+  <path d="M9.5 17.5 6.8 5.2 17.4 10.8Z" fill="#fbdbe4" stroke="#9d7a85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38.5 17.5 41.2 5.2 30.6 10.8Z" fill="#fbdbe4" stroke="#9d7a85" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="24" cy="25.5" rx="16.4" ry="14.2" fill="#fde6ec" stroke="#9d7a85" stroke-width="2.2"/>
+  <path d="M16.4 24c1.4-2.6 4.2-2.6 5.6 0" fill="none" stroke="#6f5a62" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M26 24c1.4-2.6 4.2-2.6 5.6 0" fill="none" stroke="#6f5a62" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M24 27.6 22.2 30h3.6Z" fill="#ef8aa4"/>
+  <path d="M24 30c-1.1 2-3 2.6-4.7 1.9M24 30c1.1 2 3 2.6 4.7 1.9" fill="none" stroke="#9d7a85" stroke-width="1.7" stroke-linecap="round"/>
+  <g stroke="#b8929c" stroke-width="1.5" stroke-linecap="round">
+    <path d="M6.4 24.8 11 23.8M6.4 29 11 28.6M41.6 24.8 37 23.8M41.6 29 37 28.6"/>
+  </g>
+  <ellipse cx="14.2" cy="30" rx="3.3" ry="2.1" fill="#f7b6c6" opacity="0.85"/>
+  <ellipse cx="33.8" cy="30" rx="3.3" ry="2.1" fill="#f7b6c6" opacity="0.85"/>
+</svg>`;
+
+const ICON_HEART = `<svg viewBox="0 0 32 32" class="emote-svg"><path d="${HEART_PATH}" fill="#f4829d"/><ellipse cx="11" cy="10.6" rx="2.5" ry="1.8" fill="#fff" opacity="0.8" transform="rotate(-25 11 10.6)"/></svg>`;
+const ICON_STAR = `<svg viewBox="0 0 32 32" class="emote-svg"><path d="${SPARK_PATH}" fill="#f6c657"/><circle cx="25.5" cy="6.5" r="1.7" fill="#ffe9a8"/></svg>`;
+const ICON_FLOWER = `<svg viewBox="0 0 32 32" class="emote-svg"><g fill="#f9b8c9"><circle cx="16" cy="7.4" r="4.7"/><circle cx="23.6" cy="13.6" r="4.7"/><circle cx="20.7" cy="22.7" r="4.7"/><circle cx="11.3" cy="22.7" r="4.7"/><circle cx="8.4" cy="13.6" r="4.7"/></g><circle cx="16" cy="16" r="3.5" fill="#ffe3a6"/></svg>`;
+const ICON_SPARKLES = `<svg viewBox="0 0 32 32" class="emote-svg"><path d="${SPARK_PATH}" fill="#f7cf6b"/><path d="${SPARK_PATH}" fill="#f9a9bd" transform="translate(17,9) scale(0.46)"/><path d="${SPARK_PATH}" fill="#ffffff" transform="translate(9,17) scale(0.3)"/></svg>`;
 
 /* ------------------------------------------------------------------ dom */
 const $ = (id) => document.getElementById(id);
@@ -25,8 +63,8 @@ const petEl = $('pet');
 const spriteEl = $('sprite');
 const blushEl = $('blush');
 const fxEl = $('fx');
-const bubbleEl = $('bubble');
-const bubbleTextEl = $('bubbleText');
+const emoteEl = $('emote');
+const emoteInnerEl = $('emoteInner');
 const hintEl = $('hint');
 const itemsEl = $('items');
 const counterEl = $('counter');
@@ -51,7 +89,8 @@ let touchDown = false;
 let hintDone = false;
 let lastMoveAt = 0;
 let lastTickAt = 0;
-let bubbleTimer = 0;
+let emoteTimer = 0;
+let lastEmoteAt = 0;
 let meterLevel = -1;
 
 const spring = { squash: 0, tilt: 0, targetTilt: 0 };
@@ -134,7 +173,7 @@ function select(id, { instant = false, silent = false } = {}) {
     spriteEl.onload = () => {
       petEl.classList.remove('switching', 'is-loading');
       applyBlush(s);
-      requestAnimationFrame(placeBubble);
+      requestAnimationFrame(placeEmote);
     };
     spriteEl.src = `assets/sprites/${s.file}`;
   };
@@ -147,7 +186,7 @@ function select(id, { instant = false, silent = false } = {}) {
     if (!silent) {
       sound.chime();
       sparkleBurst();
-      showBubble(pick(SWITCH_LINES), 2200);
+      showEmote(Math.random() < 0.5 ? 'star' : 'flower', 1500);
     }
   }
 }
@@ -206,26 +245,39 @@ function bigBurst() {
 }
 
 /* ------------------------------------------------------------------ bubble */
-function placeBubble() {
-  if (!bubbleEl.classList.contains('show')) return;
+function placeEmote() {
+  if (!emoteEl.classList.contains('show')) return;
   const pz = petZoneEl.getBoundingClientRect();
   const pr = petEl.getBoundingClientRect();
-  const bw = bubbleEl.offsetWidth;
-  const bh = bubbleEl.offsetHeight;
+  const bw = emoteEl.offsetWidth;
+  const bh = emoteEl.offsetHeight;
   let x = pr.left - pz.left + pr.width * 0.62;
   let y = pr.top - pz.top + pr.height * 0.055;
   x = clamp(x, bw / 2 + 10, pz.width - bw / 2 - 10);
   y = Math.max(bh + 8, y);
-  bubbleEl.style.left = `${x.toFixed(1)}px`;
-  bubbleEl.style.top = `${y.toFixed(1)}px`;
+  emoteEl.style.left = `${x.toFixed(1)}px`;
+  emoteEl.style.top = `${y.toFixed(1)}px`;
 }
 
-function showBubble(text, ms = 2400) {
-  bubbleTextEl.textContent = text;
-  bubbleEl.classList.add('show');
-  placeBubble();
-  clearTimeout(bubbleTimer);
-  bubbleTimer = setTimeout(() => bubbleEl.classList.remove('show'), ms);
+/** pick what pops up: kaomoji most of the time, plus hand-drawn icons */
+function emoteMarkup(kind) {
+  if (kind === 'cat') return CAT_SVG;
+  if (kind === 'heart') return ICON_HEART;
+  if (kind === 'star') return ICON_STAR;
+  if (kind === 'flower') return ICON_FLOWER;
+  if (Math.random() < 0.6) return `<span class="kao">${pick(KAOMOJI)}</span>`;
+  return pick([ICON_HEART, ICON_STAR, ICON_FLOWER, CAT_SVG, ICON_SPARKLES]);
+}
+
+function showEmote(kind, ms = 1700) {
+  emoteInnerEl.innerHTML = emoteMarkup(kind);
+  emoteEl.classList.remove('show', 'pop');
+  void emoteEl.offsetWidth;
+  emoteEl.classList.add('show', 'pop');
+  placeEmote();
+  lastEmoteAt = performance.now();
+  clearTimeout(emoteTimer);
+  emoteTimer = setTimeout(() => emoteEl.classList.remove('show'), ms);
 }
 
 /* ------------------------------------------------------------------ meter */
@@ -287,10 +339,10 @@ function petTick(e) {
   if (affinity >= 1 && !maxed) {
     maxed = true;
     bigBurst();
-    showBubble(pick(MAX_LINES), 3200);
+    showEmote('heart', 2300);
     sound.chime();
   }
-  if (Math.random() < 0.03) showBubble(pick(PET_LINES), 2000);
+  if (performance.now() - lastEmoteAt > 1600 && Math.random() < 0.5) showEmote();
 }
 
 function startPetting() {
@@ -304,7 +356,7 @@ function startPetting() {
       hintDone = true;
       hintEl.classList.add('hide');
     }
-    if (Math.random() < 0.75) showBubble(pick(PET_LINES), 2200);
+    if (performance.now() - lastEmoteAt > 650) showEmote();
   }
 }
 
@@ -360,7 +412,7 @@ function bindEvents() {
     } else {
       const pr = petEl.getBoundingClientRect();
       spawnFx('heart', e.clientX - pr.left, e.clientY - pr.top, 1.1);
-      showBubble(pick(BODY_LINES), 1800);
+      showEmote('cat', 1500);
       sound.tap();
     }
   }, { passive: true });
@@ -397,7 +449,7 @@ function bindEvents() {
   });
 
   window.addEventListener('resize', () => {
-    placeBubble();
+    placeEmote();
     if (sprites.length && currentId) applyBlush(byId.get(currentId));
   });
 
@@ -497,5 +549,17 @@ async function boot() {
     }
   });
 }
+
+window.__testEmote = (kind, ms = 60000) => showEmote(kind, ms);
+window.__testKaomoji = (text, ms = 60000) => {
+  emoteInnerEl.innerHTML = `<span class="kao">${text}</span>`;
+  emoteEl.classList.remove('show', 'pop');
+  void emoteEl.offsetWidth;
+  emoteEl.classList.add('show', 'pop');
+  placeEmote();
+  clearTimeout(emoteTimer);
+  emoteTimer = setTimeout(() => emoteEl.classList.remove('show'), ms);
+};
+window.__KAOMOJI = KAOMOJI;
 
 boot();
