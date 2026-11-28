@@ -1,0 +1,457 @@
+/* ============================================================
+   pet · libinyuan  —  cloud head-pat
+   ============================================================ */
+
+:root {
+  --ink: #4b3f47;
+  --ink-soft: #7d7079;
+  --ink-faint: #a3969d;
+  --cream: #fffaf4;
+  --pink: #f6b7c8;
+  --pink-deep: #e88ba3;
+  --pink-soft: #fbdfe7;
+  --mint: #cfe9da;
+  --glass: rgba(255, 255, 255, 0.56);
+  --glass-line: rgba(255, 255, 255, 0.78);
+  --shadow: 0 18px 46px rgba(108, 138, 122, 0.16);
+  --pet-h: clamp(320px, calc(100dvh - 296px), 620px);
+  --radius: 26px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #e9f6ef;
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font-family: inherit; }
+
+/* ---------------- background ---------------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 46%, rgba(255, 255, 255, 0) 42%, rgba(118, 152, 134, 0.10) 100%),
+    linear-gradient(180deg, rgba(255, 250, 244, 0.55) 0%, rgba(255, 250, 244, 0) 26%);
+}
+
+/* petals */
+.petal-layer { position: absolute; inset: 0; }
+.petal {
+  position: absolute;
+  top: -6vh;
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  background: linear-gradient(140deg, #fde3ea 0%, #f8c3d3 60%, #f3aec3 100%);
+  border-radius: 62% 38% 55% 45% / 62% 52% 48% 38%;
+  filter: blur(0.2px);
+  animation: petalFall linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes petalFall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  8% { opacity: 0.75; }
+  50% { transform: translate3d(46px, 52vh, 0) rotate(220deg); }
+  92% { opacity: 0.7; }
+  100% { opacity: 0; transform: translate3d(-30px, 108vh, 0) rotate(460deg); }
+}
+
+/* ---------------- header ---------------- */
+.topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px 34px 6px;
+}
+.brand h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, "Songti SC", "STSong", serif;
+  font-weight: 500;
+  font-size: 25px;
+  letter-spacing: 0.055em;
+  color: #4a3d45;
+  line-height: 1.05;
+}
+.brand h1 .dot { color: var(--pink-deep); padding: 0 1px; }
+.brand p {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  color: var(--ink-faint);
+}
+
+.sound-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(110, 138, 124, 0.14);
+  color: #7a6b73;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.sound-btn:hover { transform: translateY(-1.5px) scale(1.04); box-shadow: 0 12px 24px rgba(110, 138, 124, 0.2); }
+.sound-btn svg { width: 21px; height: 21px; fill: currentColor; }
+.sound-btn .i-off { display: none; }
+.sound-btn.is-muted .i-on { display: none; }
+.sound-btn.is-muted .i-off { display: block; }
+.sound-btn.is-muted { color: #b6a9b0; }
+
+/* ---------------- stage ---------------- */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+}
+
+/* affection meter */
+.meter {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(110, 138, 124, 0.10);
+  pointer-events: none;
+}
+.meter-heart { width: 15px; height: 15px; fill: #f4a2b7; opacity: 0.9; }
+.meter-row { display: flex; gap: 4px; }
+.meter-row .mh { width: 14px; height: 14px; opacity: 0.9; }
+.meter-row .mh path { fill: rgba(246, 183, 200, 0.26); transition: fill 0.3s ease; }
+.meter-row .mh.on path { fill: #f28da6; }
+.meter-row .mh.on { animation: heartPop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes heartPop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+/* character */
+.pet-zone {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.ground {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: min(58%, 360px);
+  height: 34px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(96, 128, 112, 0.26) 0%, rgba(96, 128, 112, 0.12) 45%, rgba(96, 128, 112, 0) 72%);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.pet {
+  position: relative;
+  height: var(--pet-h);
+  flex: 0 0 auto;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  cursor: grab;
+}
+.pet.is-petting { cursor: none; }
+.pet.is-loading .sprite { opacity: 0; }
+
+.sprite {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 14px 26px rgba(96, 118, 106, 0.16));
+  transition: opacity 0.18s ease, transform 0.3s cubic-bezier(0.34, 1.32, 0.5, 1);
+  transform: translateZ(0);
+}
+.pet.switching .sprite {
+  opacity: 0;
+  transform: translateY(6px) scale(0.975);
+}
+
+/* blush */
+.blush {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.42s ease;
+}
+.blush.on { opacity: 1; }
+.blush .cheek {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 126, 154, 0.40), rgba(255, 136, 162, 0.20) 48%, rgba(255, 150, 172, 0) 80%);
+  filter: blur(3.2px);
+  mix-blend-mode: multiply;
+}
+
+/* warm glow that blooms while she is petted */
+.aura {
+  position: absolute;
+  left: 50%;
+  bottom: 2%;
+  width: min(96%, 640px);
+  height: 86%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 190, 208, 0.42), rgba(255, 206, 220, 0.16) 52%, rgba(255, 220, 230, 0) 78%);
+  filter: blur(16px);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+}
+body.is-petting .aura { opacity: 1; }
+
+/* effects layer */
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.fx-heart, .fx-spark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  animation: floatUp var(--dur, 1.6s) cubic-bezier(0.22, 0.7, 0.4, 1) forwards;
+}
+.fx-heart svg, .fx-spark svg { display: block; width: 100%; height: 100%; }
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+  14% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  38% { transform: translate(calc(-50% + var(--dx) * 0.45), calc(-50% + var(--dy) * 0.42)) scale(1) rotate(calc(var(--rot) * 0.4)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.82) rotate(var(--rot)); }
+}
+
+/* speech bubble */
+.bubble {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  padding: 10px 16px 11px;
+  border-radius: 18px 18px 18px 5px;
+  background: rgba(255, 253, 250, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 26px rgba(120, 140, 128, 0.20);
+  color: #5c4c55;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.86);
+  transform-origin: 20% 100%;
+  transition: opacity 0.24s ease, transform 0.32s cubic-bezier(0.34, 1.5, 0.5, 1);
+  pointer-events: none;
+}
+.bubble.show { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+
+/* hint */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+  color: rgba(96, 82, 90, 0.52);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hint.hide { opacity: 0; transform: translateY(6px); }
+.hint-paw { display: inline-flex; opacity: 0.7; }
+.hint-paw svg { width: 15px; height: 15px; fill: currentColor; }
+
+/* ---------------- wardrobe ---------------- */
+.dock {
+  position: relative;
+  z-index: 3;
+  width: min(1080px, calc(100% - 44px));
+  margin: 0 auto 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.52) 100%);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(16px) saturate(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.05);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.dock-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 20px 2px;
+}
+.dock-title { font-size: 13px; letter-spacing: 0.22em; color: #6d5f67; font-weight: 600; }
+.dock-en { font-size: 9.5px; letter-spacing: 0.26em; color: #b3a7ad; }
+.dock-counter { margin-left: auto; font-size: 11px; letter-spacing: 0.08em; color: #a2949b; }
+.dock-counter b { color: #e08aa0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.dock-items {
+  display: flex;
+  gap: 6px;
+  padding: 4px 14px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  justify-content: center;
+}
+.dock-items::-webkit-scrollbar { display: none; }
+
+.item {
+  flex: 0 0 auto;
+  width: 80px;
+  padding: 7px 4px 6px;
+  border: 0;
+  background: transparent;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(0.3, 1.2, 0.5, 1), background 0.24s ease;
+}
+.item:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.42); }
+.item .thumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fffdfa;
+  box-shadow: 0 0 0 1.5px rgba(219, 199, 207, 0.45), 0 6px 14px rgba(120, 140, 128, 0.14);
+  transition: box-shadow 0.24s ease, transform 0.24s ease;
+}
+.item .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item .label {
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: #8b7d84;
+  white-space: nowrap;
+  transition: color 0.24s ease;
+}
+.item.is-active { background: rgba(255, 255, 255, 0.7); }
+.item.is-active .thumb {
+  box-shadow: 0 0 0 2px #f2a3b8, 0 10px 20px rgba(238, 148, 172, 0.32);
+  transform: scale(1.06);
+}
+.item.is-active .label { color: #d9758f; font-weight: 600; }
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 860px) {
+  :root { --pet-h: clamp(300px, calc(100dvh - 318px), 480px); --radius: 22px; }
+  .topbar { padding: 16px 20px 4px; }
+  .brand h1 { font-size: 20px; }
+  .brand p { font-size: 10.5px; letter-spacing: 0.2em; }
+  .sound-btn { width: 36px; height: 36px; }
+  .dock { width: calc(100% - 24px); margin-bottom: 10px; }
+  .dock-head { padding: 11px 16px 2px; }
+  .dock-items { justify-content: flex-start; padding: 4px 12px 12px; }
+  .item { width: 68px; }
+  .item .thumb { width: 50px; height: 50px; }
+  .hint { font-size: 11.5px; margin-top: 6px; }
+  .meter { top: -2px; }
+}
+
+@media (max-height: 620px) {
+  :root { --pet-h: clamp(240px, calc(100dvh - 240px), 380px); }
+  .brand p { display: none; }
+  .hint { display: none; }
+  .dock-head { padding: 8px 16px 0; }
+  .item { width: 66px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal { display: none; }
+  .fx-heart, .fx-spark { animation-duration: 0.9s; }
+  .meter-row .mh.on { animation: none; }
+}
+
+
+/* ---------------- petting hand ---------------- */
+.hand {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 56px;
+  margin: -30px 0 0 -14px;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.9) rotate(-10deg);
+  transform-origin: 20% 80%;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(150, 110, 110, 0.22));
+  will-change: transform, opacity;
+}
+.hand.show { opacity: 0.96; }
+.hand svg { width: 100%; height: 100%; display: block; }
+.hand.pat { animation: handPat 0.42s ease-in-out; }
+@keyframes handPat {
+  0% { transform: translate3d(0, 0, 0) scale(0.9) rotate(-10deg); }
+  40% { transform: translate3d(0, 3px, 0) scale(0.94) rotate(-4deg); }
+  100% { transform: translate3d(0, 0, 0) scale(0.9) rotate(-10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand.pat { animation: none; }
+}
