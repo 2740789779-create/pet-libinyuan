@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>pet-libinyuan · 云摸头</title>
+<meta name="description" content="摸一摸她的头，换一身可爱衣服。一个温柔的小站。" />
+<meta name="theme-color" content="#e9f7ef" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ background scene ============ -->
+<div class="bg" aria-hidden="true">
+  <svg class="bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1">
+        <stop offset="0" stop-color="#fff8f1" />
+        <stop offset="0.40" stop-color="#f1fbf5" />
+        <stop offset="1" stop-color="#d9eee2" />
+      </linearGradient>
+      <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#fff3d6" stop-opacity="0.95" />
+        <stop offset="0.55" stop-color="#fff3d6" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#fff3d6" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="spot" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.92" />
+        <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#dcefe1" />
+        <stop offset="1" stop-color="#cae7d4" />
+      </linearGradient>
+      <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c5e3ce" />
+        <stop offset="1" stop-color="#aedbc0" />
+      </linearGradient>
+      <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13" /></filter>
+      <filter id="b26" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26" /></filter>
+      <g id="blossom">
+        <g fill="#f9d4de">
+          <circle cx="0" cy="-7" r="4.6" /><circle cx="6.6" cy="-2.2" r="4.6" /><circle cx="4.1" cy="5.6" r="4.6" /><circle cx="-4.1" cy="5.6" r="4.6" /><circle cx="-6.6" cy="-2.2" r="4.6" />
+        </g>
+        <circle cx="0" cy="0" r="2.4" fill="#f5b5c7" />
+      </g>
+    </defs>
+
+    <rect width="1440" height="900" fill="url(#sky)" />
+    <circle cx="1100" cy="150" r="330" fill="url(#sun)" />
+
+    <!-- clouds -->
+    <g fill="#ffffff" filter="url(#b14)">
+      <ellipse cx="250" cy="170" rx="140" ry="42" opacity="0.85" />
+      <ellipse cx="345" cy="150" rx="92" ry="36" opacity="0.75" />
+      <ellipse cx="980" cy="112" rx="118" ry="32" opacity="0.72" />
+      <ellipse cx="1230" cy="318" rx="152" ry="38" opacity="0.55" />
+      <ellipse cx="560" cy="296" rx="92" ry="26" opacity="0.45" />
+    </g>
+
+    <!-- soft light behind her -->
+    <ellipse cx="720" cy="520" rx="440" ry="340" fill="url(#spot)" opacity="0.55" />
+
+    <!-- hills -->
+    <path d="M0 686 C 220 606 390 640 566 690 C 766 748 940 636 1120 658 C 1268 676 1364 700 1440 690 L1440 900 L0 900Z" fill="url(#hill1)" opacity="0.92" />
+    <path d="M0 784 C 262 722 486 764 704 802 C 924 842 1160 758 1440 792 L1440 900 L0 900Z" fill="url(#hill2)" opacity="0.88" />
+
+    <!-- tiny flowers on the hill -->
+    <g opacity="0.75">
+      <circle cx="180" cy="812" r="5" fill="#ffffff" /><circle cx="180" cy="812" r="2" fill="#f7c9d5" />
+      <circle cx="236" cy="838" r="4" fill="#ffffff" /><circle cx="236" cy="838" r="1.8" fill="#f7c9d5" />
+      <circle cx="1010" cy="822" r="5" fill="#ffffff" /><circle cx="1010" cy="822" r="2" fill="#f7c9d5" />
+      <circle cx="1078" cy="846" r="4" fill="#ffffff" /><circle cx="1078" cy="846" r="1.8" fill="#f7c9d5" />
+      <circle cx="1246" cy="828" r="4.5" fill="#ffffff" /><circle cx="1246" cy="828" r="1.8" fill="#f7c9d5" />
+    </g>
+
+    <!-- soft sun rays -->
+    <g filter="url(#b26)" opacity="0.5">
+      <path d="M1042 -60 L1132 -60 L742 812 L648 812Z" fill="#fff7e6" opacity="0.55" />
+      <path d="M1146 -60 L1204 -60 L860 760 L800 760Z" fill="#fff7e6" opacity="0.38" />
+      <path d="M948 -60 L1002 -60 L620 700 L566 700Z" fill="#fff7e6" opacity="0.3" />
+    </g>
+
+    <!-- blossom branch · left -->
+    <g opacity="0.88">
+      <path d="M-40 30 C 96 20 190 58 268 118" stroke="#d6c2ab" stroke-width="6.5" fill="none" stroke-linecap="round" />
+      <path d="M268 118 C 318 144 346 184 354 220" stroke="#d6c2ab" stroke-width="3.4" fill="none" stroke-linecap="round" />
+      <path d="M116 30 C 126 6 148 -6 174 -10" stroke="#d6c2ab" stroke-width="2.8" fill="none" stroke-linecap="round" />
+      <path d="M196 70 C 208 92 226 106 246 112" stroke="#d6c2ab" stroke-width="2.4" fill="none" stroke-linecap="round" />
+      <g fill="#cfe7d4" opacity="0.95">
+        <ellipse cx="212" cy="108" rx="10" ry="4.6" transform="rotate(26 212 108)" />
+        <ellipse cx="156" cy="46" rx="9" ry="4.2" transform="rotate(-24 156 46)" />
+        <ellipse cx="300" cy="152" rx="9.5" ry="4.4" transform="rotate(38 300 152)" />
+      </g>
+      <use href="#blossom" transform="translate(56,32) scale(1.15)" />
+      <use href="#blossom" transform="translate(126,52) scale(0.95)" />
+      <use href="#blossom" transform="translate(196,82) scale(1.08)" />
+      <use href="#blossom" transform="translate(268,118) scale(1.2)" />
+      <use href="#blossom" transform="translate(352,218) scale(0.9)" />
+      <use href="#blossom" transform="translate(172,-10) scale(0.8)" />
+      <use href="#blossom" transform="translate(246,112) scale(0.7)" />
+      <use href="#blossom" transform="translate(96,96) scale(0.66)" />
+    </g>
+    <!-- blossom branch · right -->
+    <g opacity="0.8">
+      <path d="M1484 62 C 1392 46 1322 76 1272 118" stroke="#d6c2ab" stroke-width="5" fill="none" stroke-linecap="round" />
+      <path d="M1272 118 C 1248 138 1236 162 1234 186" stroke="#d6c2ab" stroke-width="2.8" fill="none" stroke-linecap="round" />
+      <use href="#blossom" transform="translate(1274,120) scale(1.05)" />
+      <use href="#blossom" transform="translate(1368,58) scale(0.92)" />
+      <use href="#blossom" transform="translate(1442,54) scale(0.8)" />
+      <use href="#blossom" transform="translate(1236,186) scale(0.82)" />
+      <use href="#blossom" transform="translate(1320,90) scale(0.62)" />
+    </g>
+    <!-- a few loose blossoms drifting -->
+    <g opacity="0.55">
+      <use href="#blossom" transform="translate(420,180) scale(0.55)" />
+      <use href="#blossom" transform="translate(1150,420) scale(0.45)" />
+      <use href="#blossom" transform="translate(240,520) scale(0.4)" />
+    </g>
+  </svg>
+
+  <div class="petal-layer" id="petalLayer"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- ============ header ============ -->
+<header class="topbar">
+  <div class="brand">
+    <h1>pet<span class="dot">·</span>libinyuan</h1>
+    <p>云摸头 · 小衣橱</p>
+  </div>
+  <button class="sound-btn" id="soundBtn" type="button" aria-label="开启 / 关闭声音" title="声音">
+    <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5a1 1 0 0 0 1 1h2.6l3.7 3.2c.6.6 1.7.1 1.7-.8V6.1c0-.9-1-1.4-1.7-.8L7.6 8.5H5a1 1 0 0 0-1 1Z"/><path d="M16.4 8.2a5 5 0 0 1 0 7.6M19 5.6a8.6 8.6 0 0 1 0 12.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5a1 1 0 0 0 1 1h2.6l3.7 3.2c.6.6 1.7.1 1.7-.8V6.1c0-.9-1-1.4-1.7-.8L7.6 8.5H5a1 1 0 0 0-1 1Z"/><path d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<!-- ============ stage ============ -->
+<main class="stage" id="stage">
+  <div class="meter" id="meter" aria-hidden="true">
+    <svg class="meter-heart" viewBox="0 0 32 32"><path d="M16 28.4C15.6 28.1 3 19.4 3 11.3 3 6.8 6.6 3.6 10.8 3.6c2.4 0 4.4 1.2 5.2 2.9.8-1.7 2.8-2.9 5.2-2.9C25.4 3.6 29 6.8 29 11.3c0 8.1-12.6 16.8-13 17.1Z"/></svg>
+    <div class="meter-row" id="meterRow"></div>
+  </div>
+
+  <div class="pet-zone" id="petZone">
+    <div class="aura" id="aura"></div>
+    <div class="ground"></div>
+    <div class="pet" id="pet">
+      <img class="sprite" id="sprite" alt="libinyuan 的 Q 版小人" draggable="false" />
+      <div class="blush" id="blush"><i class="cheek" data-side="l"></i><i class="cheek" data-side="r"></i></div>
+      <div class="fx" id="fx"></div>
+      <div class="hand" id="hand" aria-hidden="true">
+        <svg viewBox="0 0 44 54">
+          <g fill="#ffdac8" stroke="#d99b86" stroke-width="2.2" stroke-linejoin="round">
+            <rect x="7" y="20" width="27" height="27" rx="13" />
+            <rect x="8.5" y="8" width="8" height="22" rx="4" />
+            <rect x="17" y="4.5" width="8" height="26" rx="4" />
+            <rect x="25.5" y="6.5" width="8" height="24" rx="4" />
+            <rect x="32.5" y="14" width="7" height="18" rx="3.5" transform="rotate(14 36 23)" />
+          </g>
+          <ellipse cx="20" cy="33" rx="7.5" ry="5" fill="#ffc5b2" opacity="0.5" />
+          <path d="M14 40c2.4 2.2 6 3.2 9 2.4" stroke="#e8a996" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.6" />
+        </svg>
+      </div>
+    </div>
+    <div class="bubble" id="bubble"><span id="bubbleText"></span></div>
+  </div>
+
+  <div class="hint" id="hint">
+    <span class="hint-paw">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="6" ry="5.2"/><ellipse cx="5" cy="9.4" rx="2.5" ry="3"/><ellipse cx="9.6" cy="6.3" rx="2.4" ry="3"/><ellipse cx="14.4" cy="6.3" rx="2.4" ry="3"/><ellipse cx="19" cy="9.4" rx="2.5" ry="3"/></svg>
+    </span>
+    在她的头上轻轻蹭一蹭
+  </div>
+</main>
+
+<!-- ============ wardrobe ============ -->
+<footer class="dock">
+  <div class="dock-head">
+    <span class="dock-title">衣橱</span>
+    <span class="dock-en">WARDROBE</span>
+    <span class="dock-counter" id="counter">被摸头 <b>0</b> 次</span>
+  </div>
+  <div class="dock-items" id="items" role="listbox" aria-label="衣橱"></div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
