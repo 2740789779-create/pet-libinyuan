@@ -284,28 +284,59 @@ body.is-petting .aura { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.82) rotate(var(--rot)); }
 }
 
-/* speech bubble */
-.bubble {
+/* emote bubble — kaomoji & tiny icons, no words */
+.emote {
   position: absolute;
   z-index: 4;
   left: 0;
   top: 0;
-  padding: 10px 16px 11px;
-  border-radius: 18px 18px 18px 5px;
-  background: rgba(255, 253, 250, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 12px 26px rgba(120, 140, 128, 0.20);
-  color: #5c4c55;
-  font-size: 13.5px;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  min-width: 44px;
+  min-height: 38px;
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px 18px 18px 6px;
+  background: rgba(255, 253, 250, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 26px rgba(120, 140, 128, 0.2);
   opacity: 0;
-  transform: translate(-50%, -100%) scale(0.86);
-  transform-origin: 20% 100%;
-  transition: opacity 0.24s ease, transform 0.32s cubic-bezier(0.34, 1.5, 0.5, 1);
+  transform: translate(-50%, -100%) scale(0.82) rotate(-2deg);
+  transform-origin: 22% 100%;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.55, 0.5, 1);
   pointer-events: none;
 }
-.bubble.show { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+.emote::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  background: rgba(255, 253, 250, 0.95);
+  border-right: 1px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 0 0 3px 0;
+  transform: rotate(45deg);
+}
+.emote.show { opacity: 1; transform: translate(-50%, -100%) scale(1) rotate(0deg); }
+.emote.pop { animation: emotePop 0.44s cubic-bezier(0.34, 1.6, 0.5, 1); }
+@keyframes emotePop {
+  0% { transform: translate(-50%, -100%) scale(0.55) rotate(-9deg); }
+  58% { transform: translate(-50%, -100%) scale(1.09) rotate(2deg); }
+  100% { transform: translate(-50%, -100%) scale(1) rotate(0deg); }
+}
+.emote-inner { display: flex; align-items: center; justify-content: center; }
+.emote .kao {
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #6a5760;
+  white-space: nowrap;
+}
+.emote svg.emote-svg { width: 30px; height: 30px; display: block; }
+.emote svg.emote-svg.wide { width: 38px; height: 34px; }
 
 /* hint */
 .hint {
